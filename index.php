@@ -1,11 +1,13 @@
 <?php
-$password = "pizza123";
-// Создание хеша
-$hash = password_hash($password, PASSWORD_DEFAULT);
-// Проверка пароля
-if (password_verify($password, $hash)) {
-    echo "Password is correct!";
-} else {
-    echo "Incorrect password.";
+// database.php
+$db_server = "localhost";
+$db_user = "root";
+$db_pass = "";
+$db_name = "businessdb";
+try {
+    $conn = mysqli_connect($db_server, $db_user, $db_pass, $db_name);
+    echo "You are connected.";
+} catch(mysqli_sql_exception) {
+    echo "Could not connect.";
 }
 ?>
